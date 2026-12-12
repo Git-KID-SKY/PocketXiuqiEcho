@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """工作模式：选择并记住伙伴的工作模式，检查装备是否满足。
 
-现在只做模式选择：记录 record['work']['mode']，面板显示每个模式能不能选、为什么不能。
-伙伴真正去干活要等寻路：TODO(navigation) 由执行器按 mode 驱动行为，
-执行前再调用 problem() 复查（装备可能在选完模式之后被拿走）。
+记录 record['work']['mode']，面板显示每个模式能不能选、为什么不能。
+伙伴按模式干活由 server/features/behavior.py 执行，执行时再用 problem() 复查（装备可能被拿走）。
 """
 from ...common import states
 from ...common.errors import Refused
@@ -99,7 +98,7 @@ class WorkFeature(Feature):
         record['work'] = {'mode': mode}
         label = dict((key, name) for key, name, _hint in MODES)[mode]
         tx.after(lambda: self.system.notify(tx.player, u'工作模式：%s' % label))
-        # TODO(navigation): 切换模式时取消正在进行的任务，按新模式开始行为
+        tx.after(lambda: self.system.feature('behavior').reset(record['id']))  # 丢掉旧模式的任务
 
     # ---- 视图 ----
     def view(self, record):

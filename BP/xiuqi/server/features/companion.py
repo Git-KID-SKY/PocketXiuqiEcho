@@ -2,7 +2,7 @@
 """伙伴本体：放出、收回、跟随/等候，以及玩家下线和重进时实体的生成与回收。
 
 留空的位置（以后逐个重做时接上）：
-  - 寻路和跟随移动：tick 里的 TODO(navigation)
+  - （寻路、跟随、干活在 server/features/behavior.py）
   - 牵手：states.HAND 已预留，操作未登记
   - 放出/收回特效、音效、动作：TODO(presentation)，等模型和动画定下来再接
 """
@@ -140,7 +140,6 @@ class CompanionFeature(Feature):
                 if player:
                     self.system.run_quietly(player, 'companion.detach')
                     self.system.run_quietly(player, 'companion.respawn')
-            # TODO(navigation): behavior == FOLLOW 时跟随主人；WAIT 时原地不动
 
     def view(self, record):
         return {'entity': record.get('entity') is not None}

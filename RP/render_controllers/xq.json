@@ -28,6 +28,9 @@
       "part_visibility": [
         {
           "*": "q.mod.ec_active > 0.5"
+        },
+        {
+          "xq_eyes_closed": false
         }
       ]
     }

@@ -87,6 +87,14 @@ class Router(object):
         if not needs_record:
             handler(Transaction(self.system, player, None), params)
             return
+        self._commit(player, lambda tx: handler(tx, params), op)
+
+    def apply(self, player, fn):
+        """服务端内部的记录修改（伙伴干活：磨损工具、收产物、扣箭……）：fn(tx) 走同一套事务，
+        但不登记成操作，客户端请求不到。失败抛 Refused，由调用方处理。"""
+        self._commit(player, fn, None)
+
+    def _commit(self, player, fn, op):
         current = self.system.store.for_player(player)
         if current is None:
             raise Refused(u'你还没有伙伴。')
@@ -94,7 +102,7 @@ class Router(object):
             return  # 重复提交（网络重发、连点），直接当成功
         tx = Transaction(self.system, player, clone(current))
         try:
-            handler(tx, params)
+            fn(tx)
             draft = tx.record
             draft['revision'] += 1
             if op:
@@ -103,9 +111,9 @@ class Router(object):
         except Exception:
             tx.rollback()
             raise
-        for fn in tx._after:
+        for done in tx._after:
             try:
-                fn()
+                done()
             except Exception:
                 traceback.print_exc()
         self.system.publish(tx.record)

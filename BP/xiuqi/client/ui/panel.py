@@ -37,7 +37,6 @@ for _name, _action in ACTIONS:
     KNOWN_BUTTONS['content/overview/actions/cmd_' + _name] = _name
 for _name, _action in BAG_BUTTONS:
     KNOWN_BUTTONS['content/bag/layout/side/cmd_' + _name] = _name
-KNOWN_BUTTONS['content/work/layout/side/cmd_work_start'] = 'work_start'
 SUPPLY_ROWS = {'supply_off': 'r_mode', 'supply_auto': 'r_mode', 'supply_drop': 'r_mode',
                'supply_food': 'r_kind', 'supply_tool': 'r_kind', 'supply_block': 'r_kind',
                'supply_choice_prev': 'r_choice', 'supply_choice_next': 'r_choice',
@@ -71,7 +70,6 @@ class MainPanel(Screen):
         for name, _action in BAG_BUTTONS:
             commands[name] = self._bag_command(name)
         self.work = WorkPage(self)
-        commands['work_start'] = lambda screen: screen.work.start()
         self.supply = SupplyPage(self)
         self.appearance = AppearancePage(self)
         self.settings = SettingsPage(self)
@@ -180,8 +178,6 @@ class MainPanel(Screen):
             return self.action_enabled(event)
         if event in self.bag_buttons:
             return self.bag.can(event)
-        if event == 'work_start':
-            return self.work.can_start()
         if event in SUPPLY_BUTTONS:
             return self.supply.can(event)
         if event in APPEARANCE_BUTTONS:
@@ -316,10 +312,6 @@ class MainPanel(Screen):
     @Binder.binding(Binder.BF_BindString, '#xq_work_problem')
     def bindWorkProblem(self):
         return native(self.work.problem())
-
-    @Binder.binding(Binder.BF_BindBool, '#xq_can_work_start')
-    def bindCanWorkStart(self):
-        return self.work.can_start()
 
     # ---- 补给页 ----
     @Binder.binding(Binder.BF_ButtonClickUp, '%xq_backup')

@@ -15,58 +15,8 @@
         "s0": "geometry.echo.xq.s0",
         "s1": "geometry.echo.xq.s1"
       },
-      "animations": {
-        "base": "animation.echo.xq.base",
-        "c_summon": "controller.animation.echo.xq.pet.summon",
-        "c_idle": "controller.animation.echo.xq.pet.idle",
-        "c_standby": "controller.animation.echo.xq.pet.standby",
-        "c_jump": "controller.animation.echo.xq.pet.jump",
-        "c_in_water": "controller.animation.echo.xq.pet.in_water",
-        "c_normal": "controller.animation.echo.xq.pet.normal",
-        "c_turn_body": "controller.animation.echo.xq.pet.turn_body",
-        "summon": "animation.echo.xq.pet.summon",
-        "head_target": "animation.echo.xq.pet.head_target",
-        "look": "animation.echo.xq.pet.look",
-        "bob": "animation.echo.xq.pet.bob",
-        "jump": "animation.echo.xq.pet.jump",
-        "in_water": "animation.echo.xq.pet.in_water",
-        "walk_normal": "animation.echo.xq.pet.walk_normal",
-        "walk_target": "animation.echo.xq.pet.walk_target",
-        "turn_body_right": "animation.echo.xq.pet.turn_body_right",
-        "turn_body_left": "animation.echo.xq.pet.turn_body_left",
-        "idle_1": "animation.echo.xq.pet.idle_1",
-        "idle_2": "animation.echo.xq.pet.idle_2",
-        "idle_3": "animation.echo.xq.pet.idle_3",
-        "idle_4": "animation.echo.xq.pet.idle_4",
-        "idle_5": "animation.echo.xq.pet.idle_5",
-        "standby_1": "animation.echo.xq.pet.standby_1",
-        "standby_2": "animation.echo.xq.pet.standby_2",
-        "standby_3": "animation.echo.xq.pet.standby_3",
-        "standby_4": "animation.echo.xq.pet.standby_4",
-        "standby_5": "animation.echo.xq.pet.standby_5"
-      },
       "scripts": {
-        "scale": ".66949",
-        "initialize": [
-          "v.xq_body_yaw = 0.0;",
-          "v.xq_abs_rot = 0.0;"
-        ],
-        "pre_animation": [
-          "v.xq_unit = math.clamp(q.mod.ec_appearance, 0, 1) > 0.5 ? 0.625 : 1.0;",
-          "v.xq_abs_rot = math.sin(q.body_y_rotation - v.xq_body_yaw) * 90;"
-        ],
-        "animate": [
-          "base",
-          "c_summon",
-          "c_idle",
-          "c_standby",
-          "c_jump",
-          "c_in_water",
-          "c_normal",
-          {
-            "c_turn_body": "!q.is_in_ui"
-          }
-        ]
+        "scale": ".66949"
       },
       "render_controllers": [
         "controller.render.echo.xq"

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""工作页：左边 8 个模式（网格 + 集合绑定 xq_modes），右边是看中的模式的说明和“切换”按钮。
+"""工作页：左边 8 个模式（网格 + 集合绑定 xq_modes），右边是看中的模式的说明。
 
-点模式格子只是“看”（%xq_mode，原生 collection_details）：右侧显示说明和不能用的原因；
-点“切换到这个模式”（cmd_work_start）才发请求。当前模式高亮，不能用的模式盖一层灰。
+点模式格子（%xq_mode，原生 collection_details）：能用就直接切换到这个模式；
+不能用时只在右侧显示说明和原因。当前模式高亮，不能用的模式盖一层灰。
 """
 START = 'work.mode'
 
@@ -68,13 +68,13 @@ class WorkPage(object):
 
     # ---- 操作 ----
     def tap(self, index):
+        """看这个模式；能用就顺手切换过去。"""
         key = self.entry(index).get('key')
-        if key is not None:
-            self.focus = key
-
-    def start(self):
+        if key is None:
+            return
+        self.focus = key
         if self.can_start():
-            self.screen.system.request(START, mode=self.focused()['key'])
+            self.screen.system.request(START, mode=key)
 
     def clear(self):
         self.focus = None

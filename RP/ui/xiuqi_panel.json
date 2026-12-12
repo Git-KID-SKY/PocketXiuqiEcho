@@ -328,9 +328,7 @@
                 "type": "label", "text": "#xq_work_problem", "bindings": [{"binding_name": "#xq_work_problem"}],
                 "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8,
                 "size": ["100%", "default"], "text_alignment": "left", "layer": 3
-              }},
-              {"spacer": {"type": "panel", "size": ["100%", "fill"]}},
-              {"cmd_work_start@xiuqi.side_button": {"$text": "切换到这个模式", "bindings": [{"binding_name": "#xq_can_work_start", "binding_name_override": "#enabled"}]}}
+              }}
             ]
           }}
         ]

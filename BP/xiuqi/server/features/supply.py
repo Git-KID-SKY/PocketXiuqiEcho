@@ -66,8 +66,8 @@ class SupplyFeature(Feature):
     # ---- 引擎事件（server/system.py 转发） ----
     def on_durability(self, args):
         player = args.get('entityId')
-        if player not in self.system.players:
-            return
+        if player not in self.system.players or self.system.feature('behavior').borrowing:
+            return  # 伙伴采掘时工具借在主人手上，坏了不算主人的
         if (args.get('durabilityBefore') or 0) > 0 and (args.get('durability') or 0) <= 0:
             kind = self.info.kind(args.get('itemDict'))
             if kind:

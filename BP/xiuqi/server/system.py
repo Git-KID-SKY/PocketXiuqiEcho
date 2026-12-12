@@ -38,6 +38,9 @@ class XiuqiServer(Base):
             (engine, 'PlayerDoInteractServerEvent', self.on_interact),
             (engine, 'ItemDurabilityChangedServerEvent', self.on_durability),
             (engine, 'EntityPlaceBlockAfterServerEvent', self.on_block_placed),
+            (engine, 'DamageEvent', self.on_damage),
+            (engine, 'ProjectileDoHitEffectEvent', self.on_projectile_hit),
+            (engine, 'AddEntityServerEvent', self.on_entity_added),
             ((config.NAMESPACE, config.CLIENT), events.HELLO, self.on_hello),
             ((config.NAMESPACE, config.CLIENT), events.REQUEST, self.on_request),
         ]
@@ -165,6 +168,16 @@ class XiuqiServer(Base):
 
     def on_block_placed(self, args):
         self.feature('supply').on_block_placed(args)
+
+    # 伙伴干活需要的事件，转给 behavior 模块（战斗伤害过滤、举盾、箭、采掘掉落物）
+    def on_damage(self, args):
+        self.feature('behavior').on_damage(args)
+
+    def on_projectile_hit(self, args):
+        self.feature('behavior').on_projectile_hit(args)
+
+    def on_entity_added(self, args):
+        self.feature('behavior').on_entity_added(args)
 
     def on_interact(self, args):
         """交互伙伴实体：先统一打开面板。TODO(interaction): 按手持物分支（喂食、换装备、救治……）。"""
