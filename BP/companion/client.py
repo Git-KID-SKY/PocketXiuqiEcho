@@ -15,6 +15,7 @@ from .footsteps import Footsteps
 from .gaze import Gaze
 from . import guide_pose
 from .carry_render import render_scale as carry_render_scale
+from .kid_compat import KidCompat
 
 Factory = api.GetEngineCompFactory()
 Base = api.GetClientSystemCls()
@@ -24,7 +25,7 @@ QUERIES = {'active':1,'style':0,'phase':0,'speed':0,'walk':0,'run':0,'air':0,'vy
     'third':1,'held':0,'slim':0,'item':0,'item_shape':0,'bow_stage':0,'shield':0,'hand_reach':-135,'hand_lean':0,'hand_arm':13,
     'hand_x':0,'hand_y':0,'hand_z':0,'hand_yaw':0,'held_phase':0,'held_motion':0,'tp_scale':.5,
     'join_hidden':0,'worn':0,'carry_scale':1.,'inspect':0,'inspect_time':0,'armor_head':0,'armor_chest':0,'armor_legs':0,'armor_feet':0,
-    'tp_x':0,'tp_y':12,'tp_z':0,'tp_rx':0,'tp_ry':0,'tp_rz':0,'look_pitch':0,'look_yaw':0,'appearance':0,'swim':0}
+    'tp_x':0,'tp_y':12,'tp_z':0,'tp_rx':0,'tp_ry':0,'tp_rz':0,'look_pitch':0,'look_yaw':0,'appearance':0,'swim':0,'kid_loaded':0}
 for _axis,_value in zip('xyz',FIRST_PERSON['position']):QUERIES['fp_'+_axis]=_value
 for _prefix,_pose in (('guide_fp_',guide_pose.FIRST),('guide_tp_',guide_pose.THIRD)):
     for _axis,_value in zip('xyz',_pose['position']):QUERIES[_prefix+_axis]=_value
@@ -56,6 +57,7 @@ class CompanionClient(Base):
         self.guide=None;self.guide_page=0
         self.visuals=VisualEffects(self)
         self.accessories_ready=False
+        self.kid=KidCompat((config.ITEM,))
         self.joined_ready=set()
         self.item_models={}
         self.item_display=ItemDisplay(self.level)
@@ -88,6 +90,7 @@ class CompanionClient(Base):
         from .creative_catalog import register
         register()
         if not self.accessories_ready:self.accessories_ready=accessories.install()
+        self.kid.refresh()
         if self.ui_ready:return
         api.RegisterUI(config.NAMESPACE,'panel','companion.ui.CompanionPanel','echo_companion.main')
         api.RegisterUI(config.NAMESPACE,'speech','companion.speech_ui.SpeechBubble','echo_companion.speech')
@@ -415,7 +418,8 @@ class CompanionClient(Base):
             'inspect':state.get('inspect_choice',0) if state.get('inspect_start') is not None else 0,'inspect_time':inspect_time,
             'action':action,'action_time':action_time,'role':role,'dead':1 if dead else 0,
             'fidget':1 if state['fidget_start'] is not None else 0,'fidget_time':fidget_time,
-            'offer':value.get('offering',0),'shield':1 if value.get('shield') else 0}
+            'offer':value.get('offering',0),'shield':1 if value.get('shield') else 0,
+            'kid_loaded':1 if is_player and self.kid.loaded else 0}
         values['third']=0 if is_player and entity==self.player and Factory.CreatePlayerView(entity).GetPerspective()==0 else 1
         if not is_player:
             enabled=active and not dead and not carrying and not value.get('hand') and grounded and not action and state['fidget_start'] is None
@@ -506,6 +510,7 @@ class CompanionClient(Base):
             if self.panel or not self.holding_doll():self.use_started=None;self.use_target=None
             elif self.ticks-self.use_started>=14:
                 self.use_started=None;self.use_target=None;self.send('open')
+        if self.ticks%40==0:self.kid.refresh()
         if not self.accessories_ready and self.ticks%60==0:
             self.accessories_ready=accessories.install()
         if not self.token and self.ticks%60==0:self.loaded()

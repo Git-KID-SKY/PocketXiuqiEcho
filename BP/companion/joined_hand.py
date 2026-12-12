@@ -11,7 +11,8 @@ def install_player_poses(render):
     for name,animation,condition in (
         ('hug','hug','q.mod.ec_hug>0.001 && q.mod.ec_third>0.5'),
         ('hand','hand','q.mod.ec_hand>0.001 && q.mod.ec_third>0.5'),
-        ('steady','held_steady','q.mod.ec_held>.5 && q.mod.ec_third<.5'),
+        # KID renders and sways the first-person arm itself; skip our bob there.
+        ('steady','held_steady','q.mod.ec_held>.5 && q.mod.ec_third<.5 && q.mod.ec_kid_loaded<.5'),
         ('socket','item_socket','q.mod.ec_held>.5 && q.mod.ec_third<.5')):
         key='echo_companion_'+name
         results.append(render.AddPlayerAnimation(key,'animation.echo.player.'+animation))
