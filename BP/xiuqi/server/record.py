@@ -28,6 +28,8 @@ def new_record(owner):
         'settings': {},
         'work': {'mode': 'follow'},  # 工作模式（server/features/work.py）
         'supply': {},  # 补给设置（server/features/supply.py，缺的键用 DEFAULTS 补）
+        'health': 20,  # 血量和倒下（server/features/health.py）
+        'fallen': False,
     }
 
 

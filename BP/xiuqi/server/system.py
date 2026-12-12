@@ -180,7 +180,7 @@ class XiuqiServer(Base):
         self.feature('behavior').on_entity_added(args)
 
     def on_interact(self, args):
-        """交互伙伴实体：先统一打开面板。TODO(interaction): 按手持物分支（喂食、换装备、救治……）。"""
+        """交互伙伴实体：确认是主人后，按手持物分支（server/features/interact.py）。"""
         player = args.get('playerId')
         record = self.store.for_entity(args.get('interactEntityId'))
         if record is None:
@@ -189,6 +189,6 @@ class XiuqiServer(Base):
             self.notify(player, u'这是别人的伙伴。')
             return
         try:
-            self.feature('panel').open_for(player)
+            self.feature('interact').on_interact(player, record)
         except Refused as error:
             self.notify(player, error.message)

@@ -2,8 +2,10 @@
 """伙伴的行为执行器：寻路、跟随/等候/传送，以及按工作模式干活。
 
 每 3 tick 对每个放出来的伙伴跑一次 update（规则照旧版 BP/companion/server.py update_partner）：
+  0. 倒下了           -> 原地不动（救治见 health.py）
   1. 主人开着面板     -> 原地停下，暂停干活
   2. 等候（wait）     -> 原地停下，取消正在做的任务
+  2.5 正在递东西       -> 走到主人跟前等主人接（补给“递到面前”）
   3. 有任务（job）     -> 执行任务：近战/射箭/举盾（work/combat.py）、采掘（work/mining.py）
   4. 按工作模式找活    -> 保护/主动攻击/狩猎找目标、散步、开凿、种田/剪羊毛（work/utility.py）
   5. 都没有           -> 跟随主人：1.8~2.8 格内停下，超过 5 格加速，超过 12 格持续 3 秒传送到身边
@@ -255,6 +257,10 @@ class BehaviorFeature(Feature):
             self.follow_dimension(player, record, rt)
             return
         rt.pop('away_since', None)
+        if record.get('fallen'):
+            self.cancel(rt)
+            self.hold(rt, entity)
+            return
         if self.system.feature('panel').is_open(player):
             self.hold(rt, entity)
             rt['status'] = u'查看面板中，关掉面板后继续'
@@ -262,6 +268,10 @@ class BehaviorFeature(Feature):
         if record.get('behavior') == states.WAIT:
             self.cancel(rt, entity)
             self.hold(rt, entity)
+            return
+        if self.system.feature('supply').offering(player):
+            self.cancel(rt, entity)
+            self.offer(player, rt, entity, pos, owner)
             return
         mode = self.work.mode(record)
         job = rt.get('job')
@@ -363,6 +373,14 @@ class BehaviorFeature(Feature):
         target = self.safe(point, dimension) or self.near_spot(player) or owner
         self.move(rt, entity, target, 1.6 if gap > FOLLOW_FAST else 1.0)
 
+    def offer(self, player, rt, entity, pos, owner):
+        """递东西：走到主人跟前，停下面朝主人。"""
+        if R.distance(pos, owner) > FOLLOW_STOP:
+            self.move(rt, entity, self.near_spot(player) or owner, 1.2)
+            return
+        self.hold(rt, entity)
+        self.turn(entity, owner)
+
     def stroll(self, player, record, rt, owner):
         entity = record['entity']
         pos = self.pos(entity)
@@ -394,6 +412,7 @@ class BehaviorFeature(Feature):
     # ---- 引擎事件（server/system.py 转过来） ----
     def on_damage(self, args):
         self.combat.on_damage(args)
+        self.system.feature('health').on_damage(args)
 
     def on_projectile_hit(self, args):
         self.combat.on_projectile_hit(args)

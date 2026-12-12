@@ -12,7 +12,10 @@ from .supply import SupplyFeature
 from .appearance import AppearanceFeature
 from .settings import SettingsFeature
 from .behavior import BehaviorFeature
+from .health import HealthFeature
+from .interact import InteractFeature
 from .placeholders import PLACEHOLDERS
 
 FEATURES = [DollFeature, CompanionFeature, PanelFeature, InventoryFeature, EquipmentFeature, WorkFeature, SupplyFeature,
-            AppearanceFeature, SettingsFeature, BehaviorFeature] + PLACEHOLDERS
+            AppearanceFeature, SettingsFeature, BehaviorFeature,
+            HealthFeature, InteractFeature] + PLACEHOLDERS

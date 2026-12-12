@@ -8,7 +8,7 @@ SET = 'supply.set'
 
 # 按钮命令 -> (设置键, 取值方式)
 BUTTONS = (
-    'supply_off', 'supply_auto', 'supply_drop',
+    'supply_off', 'supply_auto', 'supply_drop', 'supply_hand',
     'supply_food', 'supply_tool', 'supply_block',
     'supply_choice_prev', 'supply_choice_next',
     'supply_hunger_down', 'supply_hunger_up',
@@ -74,7 +74,7 @@ class SupplyPage(object):
         section = self.section
         if not section:
             return None
-        if name in ('supply_off', 'supply_auto', 'supply_drop'):
+        if name in ('supply_off', 'supply_auto', 'supply_drop', 'supply_hand'):
             mode = name.split('_', 1)[1]
             return None if section.get('mode') == mode else ('mode', mode)
         if name in ('supply_food', 'supply_tool', 'supply_block'):

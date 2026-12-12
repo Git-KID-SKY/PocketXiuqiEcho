@@ -163,6 +163,44 @@
     ]
   },
 
+  "ov_equip_cell": {
+    "type": "panel",
+    "size": [22, 28],
+    "$hint|default": "",
+    "$has_binding|default": "#xq_ov_equip_0",
+    "controls": [
+      {"slot": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_default", "size": [18, 18], "anchor_from": "top_middle", "anchor_to": "top_middle", "layer": 1}},
+      {"icon": {
+        "type": "custom",
+        "renderer": "inventory_item_renderer",
+        "size": [16, 16],
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "offset": [0, 1],
+        "layer": 3,
+        "visible": false,
+        "bindings": [{"binding_name": "$has_binding", "binding_name_override": "#visible"}]
+      }},
+      {"hint": {
+        "type": "label", "text": "$hint", "color": [0.6, 0.6, 0.6], "shadow": false, "font_scale_factor": 0.7,
+        "anchor_from": "bottom_middle", "anchor_to": "bottom_middle", "layer": 2
+      }}
+    ]
+  },
+
+  "ov_line": {
+    "type": "label",
+    "$line|default": "#xq_ov_health",
+    "text": "$line",
+    "bindings": [{"binding_name": "$line"}],
+    "color": [0.9, 0.9, 0.9],
+    "shadow": false,
+    "font_scale_factor": 0.8,
+    "size": ["100%", "default"],
+    "text_alignment": "left",
+    "layer": 3
+  },
+
   "slot_grid": {
     "type": "grid",
     "grid_rescaling_type": "none",
@@ -391,11 +429,13 @@
               {"r_mode": {
                 "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
                 "controls": [
-                  {"cmd_supply_off@xiuqi.tab": {"$text": "关闭", "$selected_binding": "#xq_supply_mode_off"}},
+                  {"cmd_supply_off@xiuqi.tab": {"$size": [35, 20], "$text": "关闭", "$selected_binding": "#xq_supply_mode_off"}},
                   {"r_mode_g1@xiuqi.gap": {}},
-                  {"cmd_supply_auto@xiuqi.tab": {"$text": "放进背包", "$selected_binding": "#xq_supply_mode_auto"}},
+                  {"cmd_supply_auto@xiuqi.tab": {"$size": [35, 20], "$text": "进背包", "$selected_binding": "#xq_supply_mode_auto"}},
                   {"r_mode_g2@xiuqi.gap": {}},
-                  {"cmd_supply_drop@xiuqi.tab": {"$text": "丢到面前", "$selected_binding": "#xq_supply_mode_drop"}}
+                  {"cmd_supply_drop@xiuqi.tab": {"$size": [35, 20], "$text": "丢面前", "$selected_binding": "#xq_supply_mode_drop"}},
+                  {"r_mode_g3@xiuqi.gap": {}},
+                  {"cmd_supply_hand@xiuqi.tab": {"$size": [35, 20], "$text": "递给我", "$selected_binding": "#xq_supply_mode_hand"}}
                 ]
               }},
               {"l1@xiuqi.vgap": {"size": ["100%", 4]}},
@@ -878,10 +918,52 @@
                 "size": ["100%", "100%"],
                 "bindings": [{"binding_name": "#xq_page_overview", "binding_name_override": "#visible"}],
                 "controls": [
+                  {"doll": {
+                    "type": "custom",
+                    "renderer": "netease_paper_doll_renderer",
+                    "size": [76, 116],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [8, 6],
+                    "layer": 4,
+                    "enable_scissor_test": false
+                  }},
                   {"status": {
                     "type": "label", "text": "#xq_status", "bindings": [{"binding_name": "#xq_status"}],
                     "color": [1, 1, 1], "shadow": false,
-                    "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, 14], "layer": 3
+                    "anchor_from": "top_left", "anchor_to": "top_left", "offset": [92, 14], "layer": 3
+                  }},
+                  {"info": {
+                    "type": "stack_panel",
+                    "orientation": "vertical",
+                    "size": [206, 92],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [92, 30],
+                    "controls": [
+                      {"health@xiuqi.ov_line": {"$line": "#xq_ov_health"}},
+                      {"v1@xiuqi.vgap": {"size": ["100%", 3]}},
+                      {"work@xiuqi.ov_line": {"$line": "#xq_ov_work"}},
+                      {"v2@xiuqi.vgap": {"size": ["100%", 3]}},
+                      {"bag@xiuqi.ov_line": {"$line": "#xq_ov_bag"}},
+                      {"v3@xiuqi.vgap": {"size": ["100%", 3]}},
+                      {"supply@xiuqi.ov_line": {"$line": "#xq_ov_supply"}},
+                      {"v4@xiuqi.vgap": {"size": ["100%", 5]}},
+                      {"equip": {
+                        "type": "stack_panel",
+                        "orientation": "horizontal",
+                        "size": ["100%", 28],
+                        "controls": [
+                          {"label": {"type": "label", "text": "装备：", "color": [0.9, 0.9, 0.9], "shadow": false, "font_scale_factor": 0.8, "size": [30, 18], "layer": 3}},
+                          {"e0@xiuqi.ov_equip_cell": {"$hint": "主手", "$has_binding": "#xq_ov_equip_0"}},
+                          {"e1@xiuqi.ov_equip_cell": {"$hint": "副手", "$has_binding": "#xq_ov_equip_1"}},
+                          {"e2@xiuqi.ov_equip_cell": {"$hint": "头盔", "$has_binding": "#xq_ov_equip_2"}},
+                          {"e3@xiuqi.ov_equip_cell": {"$hint": "胸甲", "$has_binding": "#xq_ov_equip_3"}},
+                          {"e4@xiuqi.ov_equip_cell": {"$hint": "护腿", "$has_binding": "#xq_ov_equip_4"}},
+                          {"e5@xiuqi.ov_equip_cell": {"$hint": "靴子", "$has_binding": "#xq_ov_equip_5"}}
+                        ]
+                      }}
+                    ]
                   }},
                   {"actions": {
                     "type": "stack_panel",

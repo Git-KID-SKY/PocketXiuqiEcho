@@ -4,7 +4,7 @@
 设置存在 record['settings']（缺的键用 DEFAULTS 补），面板和网易原生“模组设置”菜单共用 settings.set。
 大部分设置现在只存数据：
   TODO(render): carry_scale / fall_reaction / inspect_animation / random_carry / particles 由渲染桥读取
-  TODO(health): auto_eat 等伙伴有血量后由执行器读取
+  auto_eat 由 server/features/health.py 读取（已生效）
   TODO(speech): speech_* 等对话气泡移植后读取
 """
 import mod.server.extraServerApi as api

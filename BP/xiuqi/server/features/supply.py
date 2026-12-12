@@ -5,10 +5,10 @@
   食物  主人饱食度低于阈值、自己背包里没吃的 -> 给 1 份食物（按食物偏好）
   工具  主人手上的工具/武器/盔甲坏掉 -> 给 1 件同类的（优先用指定的备用装备）
   方块  主人放完手上最后一个方块 -> 补一组同种方块
-发放方式：关闭 / 自动放进主人背包 / 丢到主人面前。
+发放方式：关闭 / 自动放进主人背包 / 丢到主人面前 / 递到面前（伙伴走到主人跟前，主人空手交互接过；
+15 秒没接或走远就作罢，东西留在伙伴背包。公仔收在背包里时按“放进背包”处理）。
 触发条件：伙伴放出且离主人不远，或者公仔就在主人背包里。面板开着时不补给，两次补给至少隔 interval 秒。
-
-TODO(interaction): “递到面前、空手交互领取”等伙伴交互和递物动画做好后再加一种发放方式。
+TODO(render): 递东西的动作和手上显示的物品等渲染会话接。
 """
 import math
 import mod.server.extraServerApi as api
@@ -21,7 +21,7 @@ from .inventory import Slots
 
 Factory = api.GetEngineCompFactory()
 
-MODES = (('off', u'关闭'), ('auto', u'放进背包'), ('drop', u'丢到面前'))
+MODES = (('off', u'关闭'), ('auto', u'放进背包'), ('drop', u'丢到面前'), ('hand', u'递到面前'))
 FOOD_GROUPS = (
     ('any', u'常见食物', None),
     ('bread', u'只给面包', ('bread',)),
@@ -38,6 +38,7 @@ NEAR = 6.0                     # 放出时离主人多远以内才补给
 CHECK_EVERY = timing.TICK_RATE
 NEED_TTL = timing.TICK_RATE * 30  # 工具坏了/方块用完后，30 秒内补给有效
 CANDIDATES = 6
+OFFER_TICKS = timing.TICK_RATE * 15
 
 
 def settings(record):
@@ -54,6 +55,7 @@ class SupplyFeature(Feature):
         self.needs = {}     # player -> {'kind': 'tool'|'block', ...}
         self.placing = {}   # player -> (tick, 方块名, aux, 快捷栏格)
         self.next_at = {}   # player -> 下次可以补给的 tick
+        self.offers = {}    # player -> 正在递的东西 {'slot', 'expect', 'kind', 'amount', 'label', 'until'}
 
     @property
     def info(self):
@@ -91,6 +93,13 @@ class SupplyFeature(Feature):
             self.placing.pop(player, None)
             if player in self.system.players and I.empty(I.read_player(player)[slot]):
                 self.needs[player] = {'kind': 'block', 'name': name, 'aux': aux, 'until': ticks + NEED_TTL}
+        for player, offer in list(self.offers.items()):
+            record = self.system.store.for_player(player)
+            if (player not in self.system.players or record is None or ticks > offer['until'] or
+                    record['form'] != states.DEPLOYED or not self.near(player, record)[0]):
+                self.offers.pop(player, None)
+                if player in self.system.players:
+                    self.system.notify(player, u'没接到，%s还在小修齐背包里。' % offer['label'])
         if ticks % CHECK_EVERY == 0:
             for player in list(self.system.players):
                 self.check(player)
@@ -116,7 +125,7 @@ class SupplyFeature(Feature):
         if record is None:
             return
         cfg = settings(record)
-        if cfg['mode'] == 'off' or self.system.ticks < self.next_at.get(player, 0):
+        if cfg['mode'] == 'off' or player in self.offers or self.system.ticks < self.next_at.get(player, 0):
             return
         if self.system.feature('panel').is_open(player) or not self.near(player, record)[0]:
             return
@@ -202,6 +211,12 @@ class SupplyFeature(Feature):
         amount = item['count'] if kind == 'block' else 1
         take = I.with_count(item, amount)
         label = self.info.label(item)
+        if cfg['mode'] == 'hand' and record['form'] == states.DEPLOYED:
+            offer = {'slot': slot, 'expect': item_name(item), 'kind': kind, 'amount': amount, 'label': label,
+                     'until': self.system.ticks + OFFER_TICKS}
+            tx.after(lambda: self.offers.__setitem__(tx.player, offer))
+            tx.after(lambda: self.system.notify(tx.player, u'小修齐想递给你%s，空手点它接过来。' % label))
+            return
         if cfg['mode'] == 'drop':
             self.drop(tx, take)
             text = u'小修齐把%s放在你面前了。' % label
@@ -212,6 +227,30 @@ class SupplyFeature(Feature):
         if kind == 'tool' and cfg.get('backup') and I.normalize(item) == cfg['backup']:
             record.setdefault('supply', {})['backup'] = None  # 备用装备用掉了
         tx.after(lambda: self.system.notify(tx.player, text))
+
+    def take(self, player):
+        """主人空手交互伙伴：接过正在递的东西。没有在递返回 False。"""
+        offer = self.offers.pop(player, None)
+        if offer is None:
+            return False
+
+        def hand_over(tx):
+            inventory = tx.record['inventory']
+            item = inventory[offer['slot']]
+            if I.empty(item) or item_name(item) != offer['expect']:
+                raise Refused(u'要递的东西已经不在它背包里了。')
+            amount = min(offer['amount'], item['count'])
+            self.put(tx, I.with_count(item, amount), prefer_hand=offer['kind'] != 'food')
+            inventory[offer['slot']] = I.with_count(item, item['count'] - amount)
+            tx.after(lambda: self.system.notify(player, u'接到了%s。' % offer['label']))
+        try:
+            self.system.router.apply(player, hand_over)
+        except Refused as error:
+            self.system.notify(player, error.message)
+        return True
+
+    def offering(self, player):
+        return player in self.offers
 
     def put(self, tx, item, prefer_hand):
         slots = Slots(tx)
@@ -292,8 +331,9 @@ class SupplyFeature(Feature):
             status = u''
         else:
             ok, reason = self.near(player, record)
-            status = reason if not ok else (u'小修齐在身边，需要时会%s。' % (
-                u'直接放进你的背包' if cfg['mode'] == 'auto' else u'放在你面前'))
+            status = reason if not ok else (u'小修齐在身边，需要时会%s。' % {
+                'auto': u'直接放进你的背包', 'drop': u'放在你面前',
+                'hand': u'递到你面前（空手点它接过）'}[cfg['mode']])
         if not candidates:
             backup_text = u'伙伴背包里没有工具、武器或盔甲。'
         elif backup and not backup_present:
@@ -305,6 +345,7 @@ class SupplyFeature(Feature):
         return {
             'ready': True,
             'mode': cfg['mode'],
+            'mode_label': dict(MODES).get(cfg['mode'], u''),
             'food': bool(cfg['food']),
             'tool': bool(cfg['tool']),
             'block': bool(cfg['block']),

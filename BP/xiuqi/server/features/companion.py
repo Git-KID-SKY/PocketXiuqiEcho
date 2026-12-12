@@ -135,11 +135,11 @@ class CompanionFeature(Feature):
         for record in list(self.system.store.records.values()):
             entity = record.get('entity')
             if entity and not self.system.alive(entity):
-                # 实体意外消失（被杀、被清理）。TODO(fallen): 倒下/救治流程
+                # 实体意外消失（虚空、指令清理等绕过倒下的情况；普通致命伤害由 health.py 变成倒下）
                 player = self.system.player_of(record['owner'])
                 if player:
                     self.system.run_quietly(player, 'companion.detach')
                     self.system.run_quietly(player, 'companion.respawn')
 
     def view(self, record):
-        return {'entity': record.get('entity') is not None}
+        return {'entity': record.get('entity') is not None, 'entity_id': record.get('entity')}

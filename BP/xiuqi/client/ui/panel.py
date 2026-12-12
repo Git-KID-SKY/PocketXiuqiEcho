@@ -15,6 +15,7 @@ from ...common.util import native
 from .pages import PAGE_KEYS, ACTIONS, ACTION_REQUESTS, action_allowed
 from .touch import TouchButtons, log
 from .bag import BagPage, BUTTONS as BAG_BUTTONS, collection_index
+from .overview import OverviewPage
 from .work import WorkPage
 from .supply import SupplyPage, BUTTONS as SUPPLY_BUTTONS
 from .appearance import AppearancePage, BUTTONS as APPEARANCE_BUTTONS
@@ -37,7 +38,7 @@ for _name, _action in ACTIONS:
     KNOWN_BUTTONS['content/overview/actions/cmd_' + _name] = _name
 for _name, _action in BAG_BUTTONS:
     KNOWN_BUTTONS['content/bag/layout/side/cmd_' + _name] = _name
-SUPPLY_ROWS = {'supply_off': 'r_mode', 'supply_auto': 'r_mode', 'supply_drop': 'r_mode',
+SUPPLY_ROWS = {'supply_off': 'r_mode', 'supply_auto': 'r_mode', 'supply_drop': 'r_mode', 'supply_hand': 'r_mode',
                'supply_food': 'r_kind', 'supply_tool': 'r_kind', 'supply_block': 'r_kind',
                'supply_choice_prev': 'r_choice', 'supply_choice_next': 'r_choice',
                'supply_hunger_down': 'r_hunger', 'supply_hunger_up': 'r_hunger',
@@ -69,6 +70,7 @@ class MainPanel(Screen):
         self.bag = BagPage(self)
         for name, _action in BAG_BUTTONS:
             commands[name] = self._bag_command(name)
+        self.overview = OverviewPage(self)
         self.work = WorkPage(self)
         self.supply = SupplyPage(self)
         self.appearance = AppearancePage(self)
@@ -142,8 +144,10 @@ class MainPanel(Screen):
             self._dirty = False
             self.bag.validate()
             self.bag.stale = True
+            self.overview.stale = True
             self.UpdateScreen(True)
         self.bag.draw(self.buttons.root)
+        self.overview.draw(self.buttons.root)
 
     def Destroy(self):
         self._ready = self._active = False
@@ -276,7 +280,47 @@ class MainPanel(Screen):
     def bindCanWait(self):
         return self.action_enabled('wait')
 
-    # 占位页说明
+    # ---- 概览页 ----
+    @Binder.binding(Binder.BF_BindString, '#xq_ov_health')
+    def bindOvHealth(self):
+        return native(self.overview.health())
+
+    @Binder.binding(Binder.BF_BindString, '#xq_ov_work')
+    def bindOvWork(self):
+        return native(self.overview.work())
+
+    @Binder.binding(Binder.BF_BindString, '#xq_ov_bag')
+    def bindOvBag(self):
+        return native(self.overview.bag())
+
+    @Binder.binding(Binder.BF_BindString, '#xq_ov_supply')
+    def bindOvSupply(self):
+        return native(self.overview.supply())
+
+    @Binder.binding(Binder.BF_BindBool, '#xq_ov_equip_0')
+    def bindOvEquip0(self):
+        return self.overview.has(0)
+
+    @Binder.binding(Binder.BF_BindBool, '#xq_ov_equip_1')
+    def bindOvEquip1(self):
+        return self.overview.has(1)
+
+    @Binder.binding(Binder.BF_BindBool, '#xq_ov_equip_2')
+    def bindOvEquip2(self):
+        return self.overview.has(2)
+
+    @Binder.binding(Binder.BF_BindBool, '#xq_ov_equip_3')
+    def bindOvEquip3(self):
+        return self.overview.has(3)
+
+    @Binder.binding(Binder.BF_BindBool, '#xq_ov_equip_4')
+    def bindOvEquip4(self):
+        return self.overview.has(4)
+
+    @Binder.binding(Binder.BF_BindBool, '#xq_ov_equip_5')
+    def bindOvEquip5(self):
+        return self.overview.has(5)
+
     # ---- 工作页 ----
     @Binder.binding(Binder.BF_ButtonClickUp, '%xq_mode')
     def bindModeTap(self, args):
@@ -332,6 +376,10 @@ class MainPanel(Screen):
     @Binder.binding(Binder.BF_BindBool, '#xq_supply_mode_drop')
     def bindSupplyModeDrop(self):
         return self.supply.mode_is('drop')
+
+    @Binder.binding(Binder.BF_BindBool, '#xq_supply_mode_hand')
+    def bindSupplyModeHand(self):
+        return self.supply.mode_is('hand')
 
     @Binder.binding(Binder.BF_BindBool, '#xq_supply_food')
     def bindSupplyFood(self):

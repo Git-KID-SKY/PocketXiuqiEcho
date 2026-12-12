@@ -70,16 +70,17 @@ client/
 - 面板外观页（server/features/appearance.py、client/ui/appearance.py、common/catalog.py）：皮肤 0 默认公仔 / 1 修齐（render/bridge.py 读 sections.appearance.skin）；饰品每类一件，存在 record['appearance']['outfit']，显示待模型会话接；改名走二级界面 client/ui/rename.py（xiuqi.rename，PushScreen + createParams 回调）
 - 面板设置页（server/features/settings.py、client/ui/settings.py、common/options.py）：6 个开关 + 背负大小/气泡位置 + 召回身边 + 恢复默认；同一份设置也注册进网易原生“模组设置”菜单（client/native_settings.py）。除召回外目前只存数据：TODO(render) / TODO(health) / TODO(speech)
 - 寻路与干活（server/features/behavior.py 调度，server/work/ 下 rules 规则、combat 战斗、mining 开凿、utility 种田/剪羊毛；照旧版移植）：跟随（1.8–2.8 格停，>5 格加速，>12 格 3 秒后传送，主人换维度后带过去）、等候、面板开着时暂停；保护/主动攻击/狩猎（近战、射箭、盾牌挡伤害）、散步、开凿（借工具给主人原生破坏方块、砍树补种、挖台阶）、种田、剪羊毛。对记录的修改走 router.apply 事务
+- 交互伙伴（server/features/interact.py）：潜行+木棍收回；木棍切换跟随/散步/等候；空手打开面板或接过递来的东西；拿工具/武器/盔甲/盾牌直接装备；食物喂食；带名字的命名牌改名
+- 血量与倒下（server/features/health.py）：record['health']/['fallen']；盾牌和盔甲减伤并扣耐久；致命伤害时倒下不死，空手交互并待在旁边 3 秒救起；喂食回血；设置里的“自己吃东西回血”已生效
+- 补给新增“递到面前”：伙伴走到主人跟前，空手交互接过，15 秒没接或走远就作罢
 
 ## 留空的位置（搜 `TODO(`）
 
 | 标记 | 内容 |
 |---|---|
 | `TODO(presentation)` | 放出/收回的动作、特效、音效 |
-| `TODO(fallen)` | 伙伴倒下与救治 |
-| `TODO(interaction)` | 交互伙伴时按手持物分支：喂食、换装备、木棍切换…… |
 | `TODO(input)` | 牵手等新输入 |
-| `TODO(render)` | 外观、饰品、手持姿态、动画相位、干活动作和手持物显示 |
+| `TODO(render)` | 外观、饰品、手持姿态、动画相位、干活动作和手持物显示、倒地/救治/吃东西/递物动作 |
 | `features/placeholders.py` | 携带方式 |
 
 ## 重做一个功能的步骤
