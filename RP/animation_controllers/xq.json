@@ -1,0 +1,405 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.echo.xq.pet.summon": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [],
+          "transitions": [
+            {
+              "play": "1.0"
+            }
+          ],
+          "blend_transition": 0.0
+        },
+        "play": {
+          "animations": [
+            "summon"
+          ],
+          "transitions": [],
+          "blend_transition": 0.0
+        }
+      }
+    },
+    "controller.animation.echo.xq.pet.idle": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [],
+          "transitions": [
+            {
+              "1": "math.random_integer(1, 10) == 1"
+            },
+            {
+              "2": "math.random_integer(1, 10) == 2"
+            },
+            {
+              "3": "math.random_integer(1, 10) == 3"
+            },
+            {
+              "4": "math.random_integer(1, 10) == 4"
+            },
+            {
+              "5": "math.random_integer(1, 10) == 5"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "1": {
+          "animations": [
+            "head_target",
+            "look",
+            "bob",
+            "idle_1"
+          ],
+          "transitions": [
+            {
+              "2": "math.random_integer(1, 10) == 2 && q.state_time > 15.0"
+            },
+            {
+              "3": "math.random_integer(1, 10) == 3 && q.state_time > 15.0"
+            },
+            {
+              "4": "math.random_integer(1, 10) == 4 && q.state_time > 15.0"
+            },
+            {
+              "5": "math.random_integer(1, 10) == 5 && q.state_time > 15.0"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "2": {
+          "animations": [
+            "head_target",
+            "look",
+            "bob",
+            "idle_2"
+          ],
+          "transitions": [
+            {
+              "1": "math.random_integer(1, 10) == 1 && q.state_time > 15.0"
+            },
+            {
+              "3": "math.random_integer(1, 10) == 3 && q.state_time > 15.0"
+            },
+            {
+              "4": "math.random_integer(1, 10) == 4 && q.state_time > 15.0"
+            },
+            {
+              "5": "math.random_integer(1, 10) == 5 && q.state_time > 15.0"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "3": {
+          "animations": [
+            "head_target",
+            "look",
+            "bob",
+            "idle_3"
+          ],
+          "transitions": [
+            {
+              "1": "math.random_integer(1, 10) == 1 && q.state_time > 15.0"
+            },
+            {
+              "2": "math.random_integer(1, 10) == 2 && q.state_time > 15.0"
+            },
+            {
+              "4": "math.random_integer(1, 10) == 4 && q.state_time > 15.0"
+            },
+            {
+              "5": "math.random_integer(1, 10) == 5 && q.state_time > 15.0"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "4": {
+          "animations": [
+            "head_target",
+            "look",
+            "bob",
+            "idle_4"
+          ],
+          "transitions": [
+            {
+              "1": "math.random_integer(1, 10) == 1 && q.state_time > 15.0"
+            },
+            {
+              "2": "math.random_integer(1, 10) == 2 && q.state_time > 15.0"
+            },
+            {
+              "3": "math.random_integer(1, 10) == 3 && q.state_time > 15.0"
+            },
+            {
+              "5": "math.random_integer(1, 10) == 5 && q.state_time > 15.0"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "5": {
+          "animations": [
+            "head_target",
+            "look",
+            "bob",
+            "idle_5"
+          ],
+          "transitions": [
+            {
+              "1": "math.random_integer(1, 10) == 1 && q.state_time > 15.0"
+            },
+            {
+              "2": "math.random_integer(1, 10) == 2 && q.state_time > 15.0"
+            },
+            {
+              "3": "math.random_integer(1, 10) == 3 && q.state_time > 15.0"
+            },
+            {
+              "4": "math.random_integer(1, 10) == 4 && q.state_time > 15.0"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.echo.xq.pet.standby": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [],
+          "transitions": [
+            {
+              "1": "math.random_integer(1, 5) == 1 && q.state_time > 5.0 && q.modified_move_speed < 0.05 && !q.has_target"
+            },
+            {
+              "2": "math.random_integer(1, 5) == 2 && q.state_time > 5.0 && q.modified_move_speed < 0.05 && !q.has_target"
+            },
+            {
+              "3": "math.random_integer(1, 5) == 3 && q.state_time > 5.0 && q.modified_move_speed < 0.05 && !q.has_target"
+            },
+            {
+              "4": "math.random_integer(1, 5) == 4 && q.state_time > 5.0 && q.modified_move_speed < 0.05 && !q.has_target"
+            },
+            {
+              "5": "math.random_integer(1, 5) == 5 && q.state_time > 5.0 && q.modified_move_speed < 0.05 && !q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "1": {
+          "animations": [
+            "standby_1"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished || !(q.modified_move_speed < 0.05) || q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "2": {
+          "animations": [
+            "standby_2"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished || !(q.modified_move_speed < 0.05) || q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "3": {
+          "animations": [
+            "standby_3"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished || !(q.modified_move_speed < 0.05) || q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "4": {
+          "animations": [
+            "standby_4"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished || !(q.modified_move_speed < 0.05) || q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "5": {
+          "animations": [
+            "standby_5"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished || !(q.modified_move_speed < 0.05) || q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.echo.xq.pet.jump": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [],
+          "transitions": [
+            {
+              "ready": "q.state_time >= 0.15"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "ready": {
+          "animations": [
+            "jump"
+          ],
+          "transitions": [
+            {
+              "air": "!q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "air": {
+          "animations": [],
+          "transitions": [
+            {
+              "ready": "q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.echo.xq.pet.in_water": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [],
+          "transitions": [
+            {
+              "water": "q.is_in_water && !q.is_swimming"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "water": {
+          "animations": [
+            "in_water"
+          ],
+          "transitions": [
+            {
+              "default": "!(q.is_in_water && !q.is_swimming) && q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.echo.xq.pet.normal": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [],
+          "transitions": [
+            {
+              "walk": "!q.has_target"
+            },
+            {
+              "target": "q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "walk": {
+          "animations": [
+            {
+              "walk_normal": "math.clamp(q.modified_move_speed, -0.5, 0.5)"
+            }
+          ],
+          "transitions": [
+            {
+              "target": "q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "target": {
+          "animations": [
+            {
+              "walk_target": "math.clamp(q.modified_move_speed, -0.5, 0.5)"
+            }
+          ],
+          "transitions": [
+            {
+              "walk": "!q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    },
+    "controller.animation.echo.xq.pet.turn_body": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [],
+          "transitions": [
+            {
+              "right": "v.xq_abs_rot > 2"
+            },
+            {
+              "left": "v.xq_abs_rot < -2"
+            }
+          ],
+          "blend_transition": 0.2,
+          "on_entry": [
+            "v.xq_body_yaw = q.body_y_rotation;"
+          ],
+          "on_exit": [
+            "v.xq_body_yaw = q.body_y_rotation;"
+          ]
+        },
+        "right": {
+          "animations": [
+            {
+              "turn_body_right": "math.clamp(1.1 - q.modified_move_speed, 0.01, 1)"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.any_animation_finished"
+            },
+            {
+              "left": "v.xq_abs_rot < -2"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "left": {
+          "animations": [
+            {
+              "turn_body_left": "math.clamp(1.1 - q.modified_move_speed, 0.01, 1)"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.any_animation_finished"
+            },
+            {
+              "right": "v.xq_abs_rot > 2"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    }
+  }
+}

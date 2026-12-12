@@ -1,0 +1,948 @@
+{
+  "namespace": "xiuqi",
+
+  "button": {
+    "type": "button",
+    "size": "$size",
+    "$size|default": [70, 20],
+    "$text|default": "",
+    "$tex_default|default": "textures/ui/companion/ore/neutral_default",
+    "$tex_hover|default": "textures/ui/companion/ore/neutral_hover",
+    "$tex_pressed|default": "textures/ui/companion/ore/neutral_pressed",
+    "$tex_locked|default": "textures/ui/companion/ore/neutral_locked",
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "locked_control": "locked",
+    "focus_enabled": false,
+    "button_mappings": [],
+    "controls": [
+      {"default": {"type": "image", "texture": "$tex_default", "size": ["100%", "100%"], "layer": 1}},
+      {"hover": {"type": "image", "texture": "$tex_hover", "size": ["100%", "100%"], "layer": 1}},
+      {"pressed": {"type": "image", "texture": "$tex_pressed", "size": ["100%", "100%"], "layer": 1}},
+      {"locked": {"type": "image", "texture": "$tex_locked", "size": ["100%", "100%"], "layer": 1}},
+      {"touch_feedback": {
+        "type": "panel",
+        "size": ["100%", "100%"],
+        "layer": 4,
+        "controls": [
+          {"face": {"type": "image", "texture": "$tex_pressed", "size": ["100%", "100%"], "alpha": 0, "layer": 1}}
+        ]
+      }},
+      {"label": {"type": "label", "text": "$text", "color": [1, 1, 1], "shadow": false, "layer": 6}}
+    ]
+  },
+
+  "tab@xiuqi.button": {
+    "$size": [48, 20],
+    "$selected_binding|default": "#xq_page_overview",
+    "controls": [
+      {"default": {"type": "image", "texture": "textures/ui/companion/ore/neutral_default", "size": ["100%", "100%"], "layer": 1}},
+      {"hover": {"type": "image", "texture": "textures/ui/companion/ore/neutral_hover", "size": ["100%", "100%"], "layer": 1}},
+      {"pressed": {"type": "image", "texture": "textures/ui/companion/ore/neutral_pressed", "size": ["100%", "100%"], "layer": 1}},
+      {"locked": {"type": "image", "texture": "textures/ui/companion/ore/neutral_locked", "size": ["100%", "100%"], "layer": 1}},
+      {"selected": {
+        "type": "image",
+        "texture": "textures/ui/companion/ore/primary_default",
+        "size": ["100%", "100%"],
+        "layer": 2,
+        "bindings": [{"binding_name": "$selected_binding", "binding_name_override": "#visible"}]
+      }},
+      {"touch_feedback": {
+        "type": "panel",
+        "size": ["100%", "100%"],
+        "layer": 4,
+        "controls": [
+          {"face": {"type": "image", "texture": "textures/ui/companion/ore/primary_pressed", "size": ["100%", "100%"], "alpha": 0, "layer": 1}}
+        ]
+      }},
+      {"label": {"type": "label", "text": "$text", "color": [1, 1, 1], "shadow": false, "layer": 6}}
+    ]
+  },
+
+  "gap": {"type": "panel", "size": [2, 0]},
+
+  "placeholder_page": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "$page_binding|default": "#xq_page_bag",
+    "$note_binding|default": "#xq_note_bag",
+    "bindings": [{"binding_name": "$page_binding", "binding_name_override": "#visible"}],
+    "controls": [
+      {"note": {
+        "type": "label",
+        "text": "$note_binding",
+        "bindings": [{"binding_name": "$note_binding"}],
+        "color": [0.85, 0.85, 0.85],
+        "shadow": false,
+        "text_alignment": "center",
+        "size": ["100% - 20px", "default"],
+        "layer": 3
+      }}
+    ]
+  },
+
+  "vgap": {"type": "panel", "size": ["100%", 2]},
+
+  "slot_cell": {
+    "type": "panel",
+    "size": [18, 18],
+    "$coll|default": "xq_bag",
+    "$click|default": "%xq_slot_bag",
+    "$count_binding|default": "#xq_bag_count",
+    "$has_binding|default": "#xq_bag_has",
+    "$selected_binding|default": "#xq_bag_selected",
+    "controls": [
+      {"slot": {
+        "type": "button",
+        "size": ["100%", "100%"],
+        "default_control": "default",
+        "hover_control": "hover",
+        "pressed_control": "pressed",
+        "focus_enabled": false,
+        "bindings": [{"binding_type": "collection_details", "binding_collection_name": "$coll"}],
+        "button_mappings": [
+          {"from_button_id": "button.menu_select", "to_button_id": "$click", "mapping_type": "pressed", "button_up_right_of_first_refusal": true},
+          {"from_button_id": "button.menu_ok", "to_button_id": "$click", "mapping_type": "focused"}
+        ],
+        "controls": [
+          {"default": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_default", "size": ["100%", "100%"], "layer": 1}},
+          {"hover": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_hover", "size": ["100%", "100%"], "layer": 1}},
+          {"pressed": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_pressed", "size": ["100%", "100%"], "layer": 1}}
+        ]
+      }},
+      {"selected": {
+        "type": "image",
+        "texture": "textures/ui/companion/ore/item_slot_selected",
+        "size": ["100%", "100%"],
+        "layer": 2,
+        "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "$coll", "binding_name": "$selected_binding", "binding_name_override": "#visible"}]
+      }},
+      {"icon": {
+        "type": "custom",
+        "renderer": "inventory_item_renderer",
+        "size": [16, 16],
+        "layer": 3,
+        "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "$coll", "binding_name": "$has_binding", "binding_name_override": "#visible"}]
+      }},
+      {"count": {
+        "type": "label",
+        "text": "$count_binding",
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "$coll", "binding_name": "$count_binding"}],
+        "color": [1, 1, 1],
+        "shadow": true,
+        "font_scale_factor": 0.8,
+        "anchor_from": "bottom_right",
+        "anchor_to": "bottom_right",
+        "offset": [0, 0],
+        "layer": 5
+      }}
+    ]
+  },
+
+  "bag_cell@xiuqi.slot_cell": {"$coll": "xq_bag", "$click": "%xq_slot_bag", "$count_binding": "#xq_bag_count", "$has_binding": "#xq_bag_has", "$selected_binding": "#xq_bag_selected"},
+  "inv_cell@xiuqi.slot_cell": {"$coll": "xq_inv", "$click": "%xq_slot_inv", "$count_binding": "#xq_inv_count", "$has_binding": "#xq_inv_has", "$selected_binding": "#xq_inv_selected"},
+  "hot_cell@xiuqi.slot_cell": {"$coll": "xq_hot", "$click": "%xq_slot_hot", "$count_binding": "#xq_hot_count", "$has_binding": "#xq_hot_has", "$selected_binding": "#xq_hot_selected"},
+
+  "equip_cell": {
+    "type": "panel",
+    "size": [18, 18],
+    "controls": [
+      {"hint": {
+        "type": "label",
+        "text": "#xq_equip_hint",
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_equip", "binding_name": "#xq_equip_hint"}],
+        "color": [0.6, 0.6, 0.6],
+        "shadow": false,
+        "font_scale_factor": 0.7,
+        "layer": 2
+      }},
+      {"base@xiuqi.slot_cell": {"$coll": "xq_equip", "$click": "%xq_slot_equip", "$count_binding": "#xq_equip_count", "$has_binding": "#xq_equip_has", "$selected_binding": "#xq_equip_selected"}}
+    ]
+  },
+
+  "slot_grid": {
+    "type": "grid",
+    "grid_rescaling_type": "none",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+
+  "side_button@xiuqi.button": {"$size": ["100%", 18]},
+
+  "bag_page": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "bindings": [{"binding_name": "#xq_page_bag", "binding_name_override": "#visible"}],
+    "controls": [
+      {"layout": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": ["100% - 12px", 134],
+        "controls": [
+          {"equip_col": {
+            "type": "panel",
+            "size": [18, "100%"],
+            "controls": [
+              {"xq_grid_equip@xiuqi.slot_grid": {"size": [18, 108], "grid_dimensions": [1, 6], "grid_item_template": "xiuqi.equip_cell", "collection_name": "xq_equip"}}
+            ]
+          }},
+          {"e1@xiuqi.gap": {"size": [6, 0]}},
+          {"grids": {
+            "type": "stack_panel",
+            "orientation": "vertical",
+            "size": [162, "100%"],
+            "controls": [
+              {"xq_grid_bag@xiuqi.slot_grid": {"size": [162, 54], "grid_dimensions": [9, 3], "grid_item_template": "xiuqi.bag_cell", "collection_name": "xq_bag"}},
+              {"divider": {
+                "type": "panel",
+                "size": ["100%", 6],
+                "controls": [{"line": {"type": "image", "texture": "textures/ui/companion/ore/divider", "size": ["100%", 1], "layer": 1}}]
+              }},
+              {"xq_grid_inv@xiuqi.slot_grid": {"size": [162, 54], "grid_dimensions": [9, 3], "grid_item_template": "xiuqi.inv_cell", "collection_name": "xq_inv"}},
+              {"v1@xiuqi.vgap": {}},
+              {"xq_grid_hot@xiuqi.slot_grid": {"size": [162, 18], "grid_dimensions": [9, 1], "grid_item_template": "xiuqi.hot_cell", "collection_name": "xq_hot"}}
+            ]
+          }},
+          {"e2@xiuqi.gap": {"size": [6, 0]}},
+          {"side": {
+            "type": "stack_panel",
+            "orientation": "vertical",
+            "size": ["fill", "100%"],
+            "controls": [
+              {"pick": {
+                "type": "panel",
+                "size": ["100%", 30],
+                "controls": [
+                  {"text": {
+                    "type": "label", "text": "#xq_bag_pick", "bindings": [{"binding_name": "#xq_bag_pick"}],
+                    "color": [0.9, 0.9, 0.9], "shadow": false, "font_scale_factor": 0.8,
+                    "size": ["100%", "default"], "max_size": ["100%", "100%"],
+                    "text_alignment": "center", "layer": 3
+                  }}
+                ]
+              }},
+              {"cmd_deposit@xiuqi.side_button": {"$text": "存入", "bindings": [{"binding_name": "#xq_can_deposit", "binding_name_override": "#enabled"}]}},
+              {"s1@xiuqi.vgap": {}},
+              {"cmd_withdraw@xiuqi.side_button": {"$text": "取出", "bindings": [{"binding_name": "#xq_can_withdraw", "binding_name_override": "#enabled"}]}},
+              {"s2@xiuqi.vgap": {}},
+              {"cmd_equip@xiuqi.side_button": {"$text": "装备", "bindings": [{"binding_name": "#xq_can_equip", "binding_name_override": "#enabled"}]}},
+              {"s3@xiuqi.vgap": {}},
+              {"cmd_unequip@xiuqi.side_button": {"$text": "卸下", "bindings": [{"binding_name": "#xq_can_unequip", "binding_name_override": "#enabled"}]}},
+              {"s4@xiuqi.vgap": {"size": ["100%", 8]}},
+              {"cmd_sort@xiuqi.side_button": {"$text": "整理", "bindings": [{"binding_name": "#xq_can_sort", "binding_name_override": "#enabled"}]}}
+            ]
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "mode_cell": {
+    "type": "panel",
+    "size": [72, 26],
+    "controls": [
+      {"btn": {
+        "type": "button",
+        "size": [70, 24],
+        "default_control": "default",
+        "hover_control": "hover",
+        "pressed_control": "pressed",
+        "focus_enabled": false,
+        "bindings": [{"binding_type": "collection_details", "binding_collection_name": "xq_modes"}],
+        "button_mappings": [
+          {"from_button_id": "button.menu_select", "to_button_id": "%xq_mode", "mapping_type": "pressed", "button_up_right_of_first_refusal": true},
+          {"from_button_id": "button.menu_ok", "to_button_id": "%xq_mode", "mapping_type": "focused"}
+        ],
+        "controls": [
+          {"default": {"type": "image", "texture": "textures/ui/companion/ore/neutral_default", "size": ["100%", "100%"], "layer": 1}},
+          {"hover": {"type": "image", "texture": "textures/ui/companion/ore/neutral_hover", "size": ["100%", "100%"], "layer": 1}},
+          {"pressed": {"type": "image", "texture": "textures/ui/companion/ore/neutral_pressed", "size": ["100%", "100%"], "layer": 1}}
+        ]
+      }},
+      {"focus": {
+        "type": "image", "texture": "textures/ui/companion/ore/neutral_hover", "size": [70, 24], "layer": 2, "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_modes", "binding_name": "#xq_mode_focus", "binding_name_override": "#visible"}]
+      }},
+      {"current": {
+        "type": "image", "texture": "textures/ui/companion/ore/primary_default", "size": [70, 24], "layer": 3, "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_modes", "binding_name": "#xq_mode_current", "binding_name_override": "#visible"}]
+      }},
+      {"blocked": {
+        "type": "image", "texture": "textures/ui/companion/ore/neutral_locked", "size": [70, 24], "layer": 4, "alpha": 0.75, "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_modes", "binding_name": "#xq_mode_blocked", "binding_name_override": "#visible"}]
+      }},
+      {"label": {
+        "type": "label", "text": "#xq_mode_label", "color": [1, 1, 1], "shadow": false, "layer": 6,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_modes", "binding_name": "#xq_mode_label"}]
+      }}
+    ]
+  },
+
+  "work_page": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "bindings": [{"binding_name": "#xq_page_work", "binding_name_override": "#visible"}],
+    "controls": [
+      {"layout": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": ["100% - 12px", 130],
+        "controls": [
+          {"modes_col": {
+            "type": "panel",
+            "size": [144, "100%"],
+            "controls": [
+              {"xq_grid_modes": {
+                "type": "grid",
+                "size": [144, 104],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "grid_dimensions": [2, 4],
+                "grid_item_template": "xiuqi.mode_cell",
+                "grid_rescaling_type": "none",
+                "collection_name": "xq_modes"
+              }}
+            ]
+          }},
+          {"w1@xiuqi.gap": {"size": [8, 0]}},
+          {"side": {
+            "type": "stack_panel",
+            "orientation": "vertical",
+            "size": ["fill", "100%"],
+            "controls": [
+              {"title": {
+                "type": "label", "text": "#xq_work_title", "bindings": [{"binding_name": "#xq_work_title"}],
+                "color": [1, 1, 1], "shadow": false, "size": ["100%", 12], "text_alignment": "left", "layer": 3
+              }},
+              {"t1@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"hint": {
+                "type": "label", "text": "#xq_work_hint", "bindings": [{"binding_name": "#xq_work_hint"}],
+                "color": [0.8, 0.8, 0.8], "shadow": false, "font_scale_factor": 0.8,
+                "size": ["100%", "default"], "text_alignment": "left", "layer": 3
+              }},
+              {"t2@xiuqi.vgap": {"size": ["100%", 6]}},
+              {"problem": {
+                "type": "label", "text": "#xq_work_problem", "bindings": [{"binding_name": "#xq_work_problem"}],
+                "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8,
+                "size": ["100%", "default"], "text_alignment": "left", "layer": 3
+              }},
+              {"spacer": {"type": "panel", "size": ["100%", "fill"]}},
+              {"cmd_work_start@xiuqi.side_button": {"$text": "切换到这个模式", "bindings": [{"binding_name": "#xq_can_work_start", "binding_name_override": "#enabled"}]}}
+            ]
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "backup_cell": {
+    "type": "panel",
+    "size": [70, 20],
+    "controls": [
+      {"btn": {
+        "type": "button",
+        "size": [68, 18],
+        "default_control": "default",
+        "hover_control": "hover",
+        "pressed_control": "pressed",
+        "focus_enabled": false,
+        "visible": false,
+        "bindings": [
+          {"binding_type": "collection_details", "binding_collection_name": "xq_backup"},
+          {"binding_type": "collection", "binding_collection_name": "xq_backup", "binding_name": "#xq_backup_has", "binding_name_override": "#visible"}
+        ],
+        "button_mappings": [
+          {"from_button_id": "button.menu_select", "to_button_id": "%xq_backup", "mapping_type": "pressed", "button_up_right_of_first_refusal": true},
+          {"from_button_id": "button.menu_ok", "to_button_id": "%xq_backup", "mapping_type": "focused"}
+        ],
+        "controls": [
+          {"default": {"type": "image", "texture": "textures/ui/companion/ore/neutral_default", "size": ["100%", "100%"], "layer": 1}},
+          {"hover": {"type": "image", "texture": "textures/ui/companion/ore/neutral_hover", "size": ["100%", "100%"], "layer": 1}},
+          {"pressed": {"type": "image", "texture": "textures/ui/companion/ore/neutral_pressed", "size": ["100%", "100%"], "layer": 1}}
+        ]
+      }},
+      {"on": {
+        "type": "image", "texture": "textures/ui/companion/ore/primary_default", "size": [68, 18], "layer": 3, "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_backup", "binding_name": "#xq_backup_on", "binding_name_override": "#visible"}]
+      }},
+      {"label": {
+        "type": "label", "text": "#xq_backup_label", "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.7, "layer": 6,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_backup", "binding_name": "#xq_backup_label"}]
+      }}
+    ]
+  },
+
+  "supply_page": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "bindings": [{"binding_name": "#xq_page_supply", "binding_name_override": "#visible"}],
+    "controls": [
+      {"layout": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": ["100% - 12px", 130],
+        "controls": [
+          {"left": {
+            "type": "stack_panel",
+            "orientation": "vertical",
+            "size": [148, "100%"],
+            "controls": [
+              {"r_mode": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_supply_off@xiuqi.tab": {"$text": "关闭", "$selected_binding": "#xq_supply_mode_off"}},
+                  {"r_mode_g1@xiuqi.gap": {}},
+                  {"cmd_supply_auto@xiuqi.tab": {"$text": "放进背包", "$selected_binding": "#xq_supply_mode_auto"}},
+                  {"r_mode_g2@xiuqi.gap": {}},
+                  {"cmd_supply_drop@xiuqi.tab": {"$text": "丢到面前", "$selected_binding": "#xq_supply_mode_drop"}}
+                ]
+              }},
+              {"l1@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"r_kind": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_supply_food@xiuqi.tab": {"$text": "食物", "$selected_binding": "#xq_supply_food"}},
+                  {"r_kind_g1@xiuqi.gap": {}},
+                  {"cmd_supply_tool@xiuqi.tab": {"$text": "工具", "$selected_binding": "#xq_supply_tool"}},
+                  {"r_kind_g2@xiuqi.gap": {}},
+                  {"cmd_supply_block@xiuqi.tab": {"$text": "方块", "$selected_binding": "#xq_supply_block"}}
+                ]
+              }},
+              {"l2@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"r_choice": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_supply_choice_prev@xiuqi.button": {"$size": [20, 20], "$text": "<"}},
+                  {"value": {
+                    "type": "panel", "size": ["fill", "100%"],
+                    "controls": [{"text": {"type": "label", "text": "#xq_supply_choice", "bindings": [{"binding_name": "#xq_supply_choice"}], "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8, "layer": 3}}]
+                  }},
+                  {"cmd_supply_choice_next@xiuqi.button": {"$size": [20, 20], "$text": ">"}}
+                ]
+              }},
+              {"l3@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"r_hunger": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_supply_hunger_down@xiuqi.button": {"$size": [20, 20], "$text": "-", "bindings": [{"binding_name": "#xq_can_supply_hunger_down", "binding_name_override": "#enabled"}]}},
+                  {"value": {
+                    "type": "panel", "size": ["fill", "100%"],
+                    "controls": [{"text": {"type": "label", "text": "#xq_supply_hunger", "bindings": [{"binding_name": "#xq_supply_hunger"}], "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8, "layer": 3}}]
+                  }},
+                  {"cmd_supply_hunger_up@xiuqi.button": {"$size": [20, 20], "$text": "+", "bindings": [{"binding_name": "#xq_can_supply_hunger_up", "binding_name_override": "#enabled"}]}}
+                ]
+              }},
+              {"l4@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"r_interval": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_supply_interval_down@xiuqi.button": {"$size": [20, 20], "$text": "-", "bindings": [{"binding_name": "#xq_can_supply_interval_down", "binding_name_override": "#enabled"}]}},
+                  {"value": {
+                    "type": "panel", "size": ["fill", "100%"],
+                    "controls": [{"text": {"type": "label", "text": "#xq_supply_interval", "bindings": [{"binding_name": "#xq_supply_interval"}], "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8, "layer": 3}}]
+                  }},
+                  {"cmd_supply_interval_up@xiuqi.button": {"$size": [20, 20], "$text": "+", "bindings": [{"binding_name": "#xq_can_supply_interval_up", "binding_name_override": "#enabled"}]}}
+                ]
+              }}
+            ]
+          }},
+          {"p1@xiuqi.gap": {"size": [8, 0]}},
+          {"right": {
+            "type": "stack_panel",
+            "orientation": "vertical",
+            "size": ["fill", "100%"],
+            "controls": [
+              {"title": {"type": "label", "text": "备用装备", "color": [1, 1, 1], "shadow": false, "size": ["100%", 12], "layer": 3}},
+              {"hint": {
+                "type": "label", "text": "#xq_supply_backup_text", "bindings": [{"binding_name": "#xq_supply_backup_text"}],
+                "color": [0.8, 0.8, 0.8], "shadow": false, "font_scale_factor": 0.7, "size": ["100%", "default"], "layer": 3
+              }},
+              {"r1@xiuqi.vgap": {"size": ["100%", 3]}},
+              {"backup_box": {
+                "type": "panel",
+                "size": ["100%", 60],
+                "controls": [
+                  {"xq_grid_backup": {
+                    "type": "grid", "size": [140, 60], "anchor_from": "top_left", "anchor_to": "top_left",
+                    "grid_dimensions": [2, 3], "grid_item_template": "xiuqi.backup_cell",
+                    "grid_rescaling_type": "none", "collection_name": "xq_backup"
+                  }}
+                ]
+              }},
+              {"spacer": {"type": "panel", "size": ["100%", "fill"]}},
+              {"status": {
+                "type": "label", "text": "#xq_supply_status", "bindings": [{"binding_name": "#xq_supply_status"}],
+                "color": [1, 0.9, 0.6], "shadow": false, "font_scale_factor": 0.75, "size": ["100%", "default"], "layer": 3
+              }}
+            ]
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "acc_cell": {
+    "type": "panel",
+    "size": [74, 18],
+    "controls": [
+      {"btn": {
+        "type": "button",
+        "size": [72, 16],
+        "default_control": "default",
+        "hover_control": "hover",
+        "pressed_control": "pressed",
+        "focus_enabled": false,
+        "visible": false,
+        "bindings": [
+          {"binding_type": "collection_details", "binding_collection_name": "xq_acc"},
+          {"binding_type": "collection", "binding_collection_name": "xq_acc", "binding_name": "#xq_acc_has", "binding_name_override": "#visible"}
+        ],
+        "button_mappings": [
+          {"from_button_id": "button.menu_select", "to_button_id": "%xq_acc", "mapping_type": "pressed", "button_up_right_of_first_refusal": true},
+          {"from_button_id": "button.menu_ok", "to_button_id": "%xq_acc", "mapping_type": "focused"}
+        ],
+        "controls": [
+          {"default": {"type": "image", "texture": "textures/ui/companion/ore/neutral_default", "size": ["100%", "100%"], "layer": 1}},
+          {"hover": {"type": "image", "texture": "textures/ui/companion/ore/neutral_hover", "size": ["100%", "100%"], "layer": 1}},
+          {"pressed": {"type": "image", "texture": "textures/ui/companion/ore/neutral_pressed", "size": ["100%", "100%"], "layer": 1}}
+        ]
+      }},
+      {"on": {
+        "type": "image", "texture": "textures/ui/companion/ore/primary_default", "size": [72, 16], "layer": 3, "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_acc", "binding_name": "#xq_acc_on", "binding_name_override": "#visible"}]
+      }},
+      {"label": {
+        "type": "label", "text": "#xq_acc_label", "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.7, "layer": 6,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_acc", "binding_name": "#xq_acc_label"}]
+      }}
+    ]
+  },
+
+  "appearance_page": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "bindings": [{"binding_name": "#xq_page_appearance", "binding_name_override": "#visible"}],
+    "controls": [
+      {"layout": {
+        "type": "stack_panel",
+        "orientation": "vertical",
+        "size": ["100% - 12px", 144],
+        "controls": [
+          {"r_top": {
+            "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+            "controls": [
+              {"cmd_skin_0@xiuqi.tab": {"$text": "默认公仔", "$selected_binding": "#xq_skin_0"}},
+              {"t_g1@xiuqi.gap": {}},
+              {"cmd_skin_1@xiuqi.tab": {"$text": "修齐", "$selected_binding": "#xq_skin_1"}},
+              {"t_g2@xiuqi.gap": {"size": [8, 0]}},
+              {"name": {
+                "type": "panel", "size": ["fill", "100%"],
+                "controls": [{"text": {
+                  "type": "label", "text": "#xq_appearance_name", "bindings": [{"binding_name": "#xq_appearance_name"}],
+                  "color": [1, 1, 1], "shadow": false, "anchor_from": "left_middle", "anchor_to": "left_middle", "layer": 3
+                }}]
+              }},
+              {"cmd_rename@xiuqi.button": {"$size": [40, 20], "$text": "改名"}}
+            ]
+          }},
+          {"a1@xiuqi.vgap": {"size": ["100%", 4]}},
+          {"r_cats": {
+            "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+            "controls": [
+                  {"cmd_cat_hat@xiuqi.tab": {"$text": "帽子", "$selected_binding": "#xq_cat_hat"}},
+                  {"c_g1@xiuqi.gap": {}},
+                  {"cmd_cat_glasses@xiuqi.tab": {"$text": "面部", "$selected_binding": "#xq_cat_glasses"}},
+                  {"c_g2@xiuqi.gap": {}},
+                  {"cmd_cat_backpack@xiuqi.tab": {"$text": "背饰", "$selected_binding": "#xq_cat_backpack"}},
+                  {"c_g3@xiuqi.gap": {}},
+                  {"cmd_cat_waist@xiuqi.tab": {"$text": "腰间", "$selected_binding": "#xq_cat_waist"}},
+                  {"c_g4@xiuqi.gap": {}},
+                  {"cmd_cat_charm@xiuqi.tab": {"$text": "手饰", "$selected_binding": "#xq_cat_charm"}}
+            ]
+          }},
+          {"a2@xiuqi.vgap": {"size": ["100%", 4]}},
+          {"acc_box": {
+            "type": "panel",
+            "size": ["100%", 72],
+            "controls": [
+              {"xq_grid_acc": {
+                "type": "grid", "size": [296, 72], "anchor_from": "top_left", "anchor_to": "top_left",
+                "grid_dimensions": [4, 4], "grid_item_template": "xiuqi.acc_cell",
+                "grid_rescaling_type": "none", "collection_name": "xq_acc"
+              }}
+            ]
+          }},
+          {"a3@xiuqi.vgap": {"size": ["100%", 4]}},
+          {"r_pager": {
+            "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+            "controls": [
+              {"cmd_acc_prev@xiuqi.button": {"$size": [20, 20], "$text": "<", "bindings": [{"binding_name": "#xq_can_acc_prev", "binding_name_override": "#enabled"}]}},
+              {"page": {
+                "type": "panel", "size": ["fill", "100%"],
+                "controls": [{"text": {
+                  "type": "label", "text": "#xq_acc_page", "bindings": [{"binding_name": "#xq_acc_page"}],
+                  "color": [0.9, 0.9, 0.9], "shadow": false, "font_scale_factor": 0.8, "layer": 3
+                }}]
+              }},
+              {"cmd_acc_next@xiuqi.button": {"$size": [20, 20], "$text": ">", "bindings": [{"binding_name": "#xq_can_acc_next", "binding_name_override": "#enabled"}]}},
+              {"p_g1@xiuqi.gap": {"size": [6, 0]}},
+              {"cmd_acc_off@xiuqi.button": {"$size": [40, 20], "$text": "取下", "bindings": [{"binding_name": "#xq_can_acc_off", "binding_name_override": "#enabled"}]}}
+            ]
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "rename_content": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "controls": [
+      {"dialog": {
+        "type": "panel",
+        "size": [200, 96],
+        "controls": [
+          {"background": {"type": "image", "texture": "textures/ui/companion/ore/window", "size": ["100%", "100%"], "layer": 0}},
+          {"title": {
+            "type": "label", "text": "给小修齐改名", "color": [1, 1, 1], "shadow": false,
+            "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, 8], "layer": 3
+          }},
+          {"name_box": {
+            "type": "edit_box",
+            "size": [180, 20],
+            "anchor_from": "top_middle",
+            "anchor_to": "top_middle",
+            "offset": [0, 24],
+            "layer": 3,
+            "max_length": 12,
+            "text_box_name": "%xq_rename_changed",
+            "text_control": "display_text",
+            "text_type": "Unicode",
+            "focus_enabled": true,
+            "default_control": "default",
+            "hover_control": "hover",
+            "pressed_control": "pressed",
+            "locked_control": "locked",
+            "button_mappings": [
+              {"from_button_id": "button.menu_select", "to_button_id": "button.text_edit_box_selected", "mapping_type": "pressed", "handle_select": true, "handle_deselect": false},
+              {"from_button_id": "button.menu_select", "to_button_id": "button.text_edit_box_selected", "mapping_type": "global", "handle_select": false, "handle_deselect": true, "consume_event": false},
+              {"from_button_id": "button.menu_cancel", "to_button_id": "button.text_edit_box_deselected", "mapping_type": "global", "handle_select": false, "handle_deselect": true}
+            ],
+            "controls": [
+              {"default": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_default", "size": ["100%", "100%"], "layer": 1}},
+              {"hover": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_hover", "size": ["100%", "100%"], "layer": 1}},
+              {"pressed": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_pressed", "size": ["100%", "100%"], "layer": 1}},
+              {"locked": {"type": "image", "texture": "textures/ui/companion/ore/item_slot_locked", "size": ["100%", "100%"], "layer": 1}},
+              {"clipper": {
+                "type": "panel", "size": ["100% - 8px", "100% - 4px"], "clips_children": true, "layer": 5,
+                "controls": [{"display_text": {
+                  "type": "label", "text": "#xq_rename_text", "bindings": [{"binding_name": "#xq_rename_text"}],
+                  "property_bag": {"#property_field": "#xq_rename_text"},
+                  "color": [1, 1, 1], "shadow": false, "size": ["default", "default"],
+                  "anchor_from": "left_middle", "anchor_to": "left_middle", "text_alignment": "left", "layer": 5
+                }}]
+              }}
+            ]
+          }},
+          {"hint": {
+            "type": "label", "text": "#xq_rename_hint", "bindings": [{"binding_name": "#xq_rename_hint"}],
+            "color": [0.8, 0.8, 0.8], "shadow": false, "font_scale_factor": 0.7, "size": [180, "default"],
+            "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, 48], "layer": 3
+          }},
+          {"actions": {
+            "type": "stack_panel",
+            "orientation": "horizontal",
+            "size": [180, 20],
+            "anchor_from": "bottom_middle",
+            "anchor_to": "bottom_middle",
+            "offset": [0, -8],
+            "controls": [
+              {"cmd_cancel@xiuqi.button": {"$size": ["fill", 20], "$text": "取消"}},
+              {"r_g1@xiuqi.gap": {"size": [6, 0]}},
+              {"cmd_ok@xiuqi.button": {"$size": ["fill", 20], "$text": "确定"}}
+            ]
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "rename@common.base_screen": {
+    "$screen_content": "xiuqi.rename_content",
+    "$screen_bg_content": "xiuqi.scrim",
+    "$use_loading_bars": false,
+    "$screen_animations": [],
+    "$background_animations": [],
+    "absorbs_input": true,
+    "is_showing_menu": true,
+    "render_game_behind": true,
+    "should_steal_mouse": false,
+    "button_mappings": [
+      {"from_button_id": "button.menu_cancel", "to_button_id": "%xq_rename_cancel", "mapping_type": "global"}
+    ]
+  },
+
+  "toggle_cell": {
+    "type": "panel",
+    "size": [150, 21],
+    "controls": [
+      {"btn": {
+        "type": "button",
+        "size": [148, 19],
+        "default_control": "default",
+        "hover_control": "hover",
+        "pressed_control": "pressed",
+        "focus_enabled": false,
+        "visible": false,
+        "bindings": [
+          {"binding_type": "collection_details", "binding_collection_name": "xq_toggles"},
+          {"binding_type": "collection", "binding_collection_name": "xq_toggles", "binding_name": "#xq_toggle_has", "binding_name_override": "#visible"}
+        ],
+        "button_mappings": [
+          {"from_button_id": "button.menu_select", "to_button_id": "%xq_toggle", "mapping_type": "pressed", "button_up_right_of_first_refusal": true},
+          {"from_button_id": "button.menu_ok", "to_button_id": "%xq_toggle", "mapping_type": "focused"}
+        ],
+        "controls": [
+          {"default": {"type": "image", "texture": "textures/ui/companion/ore/neutral_default", "size": ["100%", "100%"], "layer": 1}},
+          {"hover": {"type": "image", "texture": "textures/ui/companion/ore/neutral_hover", "size": ["100%", "100%"], "layer": 1}},
+          {"pressed": {"type": "image", "texture": "textures/ui/companion/ore/neutral_pressed", "size": ["100%", "100%"], "layer": 1}}
+        ]
+      }},
+      {"on": {
+        "type": "image", "texture": "textures/ui/companion/ore/primary_default", "size": [148, 19], "layer": 3, "visible": false,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_toggles", "binding_name": "#xq_toggle_on", "binding_name_override": "#visible"}]
+      }},
+      {"label": {
+        "type": "label", "text": "#xq_toggle_label", "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.75, "layer": 6,
+        "bindings": [{"binding_type": "collection", "binding_collection_name": "xq_toggles", "binding_name": "#xq_toggle_label"}]
+      }}
+    ]
+  },
+
+  "settings_page": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "bindings": [{"binding_name": "#xq_page_settings", "binding_name_override": "#visible"}],
+    "controls": [
+      {"layout": {
+        "type": "stack_panel",
+        "orientation": "horizontal",
+        "size": ["100% - 12px", 130],
+        "controls": [
+          {"left": {
+            "type": "panel",
+            "size": [150, 130],
+            "controls": [
+              {"xq_grid_toggles": {
+                "type": "grid", "size": [150, 126], "anchor_from": "top_left", "anchor_to": "top_left",
+                "grid_dimensions": [1, 6], "grid_item_template": "xiuqi.toggle_cell",
+                "grid_rescaling_type": "none", "collection_name": "xq_toggles"
+              }}
+            ]
+          }},
+          {"mid@xiuqi.gap": {"size": [8, 0]}},
+          {"right": {
+            "type": "stack_panel",
+            "orientation": "vertical",
+            "size": ["fill", 130],
+            "controls": [
+              {"r_carry_scale": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_num_carry_scale_down@xiuqi.button": {"$size": [20, 20], "$text": "-", "bindings": [{"binding_name": "#xq_can_num_carry_scale_down", "binding_name_override": "#enabled"}]}},
+                  {"value": {
+                    "type": "panel", "size": ["fill", "100%"],
+                    "controls": [{"text": {"type": "label", "text": "#xq_num_carry_scale", "bindings": [{"binding_name": "#xq_num_carry_scale"}], "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8, "layer": 3}}]
+                  }},
+                  {"cmd_num_carry_scale_up@xiuqi.button": {"$size": [20, 20], "$text": "+", "bindings": [{"binding_name": "#xq_can_num_carry_scale_up", "binding_name_override": "#enabled"}]}}
+                ]
+              }},
+              {"g_carry_scale@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"r_speech_offset_x": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_num_speech_offset_x_down@xiuqi.button": {"$size": [20, 20], "$text": "-", "bindings": [{"binding_name": "#xq_can_num_speech_offset_x_down", "binding_name_override": "#enabled"}]}},
+                  {"value": {
+                    "type": "panel", "size": ["fill", "100%"],
+                    "controls": [{"text": {"type": "label", "text": "#xq_num_speech_offset_x", "bindings": [{"binding_name": "#xq_num_speech_offset_x"}], "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8, "layer": 3}}]
+                  }},
+                  {"cmd_num_speech_offset_x_up@xiuqi.button": {"$size": [20, 20], "$text": "+", "bindings": [{"binding_name": "#xq_can_num_speech_offset_x_up", "binding_name_override": "#enabled"}]}}
+                ]
+              }},
+              {"g_speech_offset_x@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"r_speech_offset_y": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_num_speech_offset_y_down@xiuqi.button": {"$size": [20, 20], "$text": "-", "bindings": [{"binding_name": "#xq_can_num_speech_offset_y_down", "binding_name_override": "#enabled"}]}},
+                  {"value": {
+                    "type": "panel", "size": ["fill", "100%"],
+                    "controls": [{"text": {"type": "label", "text": "#xq_num_speech_offset_y", "bindings": [{"binding_name": "#xq_num_speech_offset_y"}], "color": [1, 1, 1], "shadow": false, "font_scale_factor": 0.8, "layer": 3}}]
+                  }},
+                  {"cmd_num_speech_offset_y_up@xiuqi.button": {"$size": [20, 20], "$text": "+", "bindings": [{"binding_name": "#xq_can_num_speech_offset_y_up", "binding_name_override": "#enabled"}]}}
+                ]
+              }},
+              {"g_speech_offset_y@xiuqi.vgap": {"size": ["100%", 4]}},
+              {"hint": {
+                "type": "panel", "size": ["100%", 22],
+                "controls": [{"text": {
+                  "type": "label", "text": "手持、动画、气泡类设置暂时只保存，效果后续接入。", "color": [0.7, 0.7, 0.7],
+                  "shadow": false, "font_scale_factor": 0.65, "size": ["100%", "default"], "layer": 3
+                }}]
+              }},
+              {"actions": {
+                "type": "stack_panel", "orientation": "horizontal", "size": ["100%", 20],
+                "controls": [
+                  {"cmd_settings_rescue@xiuqi.button": {"$size": ["fill", 20], "$text": "召回身边", "bindings": [{"binding_name": "#xq_can_settings_rescue", "binding_name_override": "#enabled"}]}},
+                  {"a_g1@xiuqi.gap": {"size": [6, 0]}},
+                  {"cmd_settings_reset@xiuqi.button": {"$size": ["fill", 20], "$text": "恢复默认", "bindings": [{"binding_name": "#xq_can_settings_reset", "binding_name_override": "#enabled"}]}}
+                ]
+              }}
+            ]
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "scrim": {
+    "type": "image",
+    "texture": "textures/ui/Black",
+    "size": ["100%", "100%"],
+    "alpha": 0.25
+  },
+
+  "panel_content": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "controls": [
+      {"window": {
+        "type": "panel",
+        "size": [320, 236],
+        "controls": [
+          {"background": {"type": "image", "texture": "textures/ui/companion/ore/window", "size": ["100%", "100%"], "layer": 0}},
+
+          {"header": {
+            "type": "panel",
+            "size": ["100%", 26],
+            "anchor_from": "top_middle",
+            "anchor_to": "top_middle",
+            "controls": [
+              {"title": {
+                "type": "label", "text": "#xq_title", "bindings": [{"binding_name": "#xq_title"}],
+                "color": [1, 1, 1], "shadow": false,
+                "anchor_from": "left_middle", "anchor_to": "left_middle", "offset": [10, 0], "layer": 3
+              }},
+              {"status": {
+                "type": "label", "text": "#xq_status", "bindings": [{"binding_name": "#xq_status"}],
+                "color": [0.8, 0.8, 0.8], "shadow": false,
+                "anchor_from": "right_middle", "anchor_to": "right_middle", "offset": [-34, 0], "layer": 3
+              }},
+              {"cmd_close@xiuqi.button": {"$size": [20, 18], "$text": "X", "anchor_from": "right_middle", "anchor_to": "right_middle", "offset": [-6, 0]}}
+            ]
+          }},
+
+          {"tabs": {
+            "type": "stack_panel",
+            "orientation": "horizontal",
+            "size": ["100% - 12px", 20],
+            "anchor_from": "top_left",
+            "anchor_to": "top_left",
+            "offset": [6, 28],
+            "controls": [
+              {"cmd_tab_overview@xiuqi.tab": {"$text": "概览", "$selected_binding": "#xq_page_overview"}},
+              {"g1@xiuqi.gap": {}},
+              {"cmd_tab_bag@xiuqi.tab": {"$text": "背包", "$selected_binding": "#xq_page_bag"}},
+              {"g2@xiuqi.gap": {}},
+              {"cmd_tab_work@xiuqi.tab": {"$text": "工作", "$selected_binding": "#xq_page_work"}},
+              {"g3@xiuqi.gap": {}},
+              {"cmd_tab_supply@xiuqi.tab": {"$text": "补给", "$selected_binding": "#xq_page_supply"}},
+              {"g4@xiuqi.gap": {}},
+              {"cmd_tab_appearance@xiuqi.tab": {"$text": "外观", "$selected_binding": "#xq_page_appearance"}},
+              {"g5@xiuqi.gap": {}},
+              {"cmd_tab_settings@xiuqi.tab": {"$text": "设置", "$selected_binding": "#xq_page_settings"}}
+            ]
+          }},
+
+          {"content": {
+            "type": "panel",
+            "size": ["100% - 12px", "100% - 78px"],
+            "anchor_from": "top_left",
+            "anchor_to": "top_left",
+            "offset": [6, 52],
+            "controls": [
+              {"surface": {"type": "image", "texture": "textures/ui/companion/ore/surface", "size": ["100%", "100%"], "layer": 0}},
+
+              {"overview": {
+                "type": "panel",
+                "size": ["100%", "100%"],
+                "bindings": [{"binding_name": "#xq_page_overview", "binding_name_override": "#visible"}],
+                "controls": [
+                  {"status": {
+                    "type": "label", "text": "#xq_status", "bindings": [{"binding_name": "#xq_status"}],
+                    "color": [1, 1, 1], "shadow": false,
+                    "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, 14], "layer": 3
+                  }},
+                  {"actions": {
+                    "type": "stack_panel",
+                    "orientation": "horizontal",
+                    "size": [286, 20],
+                    "anchor_from": "bottom_middle",
+                    "anchor_to": "bottom_middle",
+                    "offset": [0, -12],
+                    "controls": [
+                      {"cmd_deploy@xiuqi.button": {"$text": "放出", "bindings": [{"binding_name": "#xq_can_deploy", "binding_name_override": "#enabled"}]}},
+                      {"a1@xiuqi.gap": {}},
+                      {"cmd_recall@xiuqi.button": {"$text": "收回", "bindings": [{"binding_name": "#xq_can_recall", "binding_name_override": "#enabled"}]}},
+                      {"a2@xiuqi.gap": {}},
+                      {"cmd_follow@xiuqi.button": {"$text": "跟随", "bindings": [{"binding_name": "#xq_can_follow", "binding_name_override": "#enabled"}]}},
+                      {"a3@xiuqi.gap": {}},
+                      {"cmd_wait@xiuqi.button": {"$text": "等候", "bindings": [{"binding_name": "#xq_can_wait", "binding_name_override": "#enabled"}]}}
+                    ]
+                  }}
+                ]
+              }},
+
+              {"bag@xiuqi.bag_page": {}},
+              {"work@xiuqi.work_page": {}},
+              {"supply@xiuqi.supply_page": {}},
+              {"appearance@xiuqi.appearance_page": {}},
+              {"settings@xiuqi.settings_page": {}}
+            ]
+          }},
+
+          {"footer": {
+            "type": "panel",
+            "size": ["100% - 12px", 20],
+            "anchor_from": "bottom_middle",
+            "anchor_to": "bottom_middle",
+            "offset": [0, -3],
+            "controls": [
+              {"message": {
+                "type": "label", "text": "#xq_message", "bindings": [{"binding_name": "#xq_message"}],
+                "color": [1, 0.9, 0.6], "shadow": false, "text_alignment": "center", "layer": 3
+              }}
+            ]
+          }}
+        ]
+      }}
+    ]
+  },
+
+  "main@common.base_screen": {
+    "$screen_content": "xiuqi.panel_content",
+    "$screen_bg_content": "xiuqi.scrim",
+    "$use_loading_bars": false,
+    "$screen_animations": [],
+    "$background_animations": [],
+    "absorbs_input": true,
+    "is_showing_menu": true,
+    "render_game_behind": true,
+    "should_steal_mouse": false,
+    "button_mappings": [
+      {"from_button_id": "button.menu_cancel", "to_button_id": "%xq_close", "mapping_type": "global"}
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.echo.xq": {
+      "arrays": {
+        "geometries": {
+          "Array.geo": [
+            "Geometry.s0",
+            "Geometry.s1"
+          ]
+        },
+        "textures": {
+          "Array.skin": [
+            "Texture.s0",
+            "Texture.s1"
+          ]
+        }
+      },
+      "geometry": "Array.geo[math.clamp(q.mod.ec_appearance, 0, 1)]",
+      "textures": [
+        "Array.skin[math.clamp(q.mod.ec_appearance, 0, 1)]"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": "q.mod.ec_active > 0.5"
+        }
+      ]
+    }
+  }
+}
